@@ -12,6 +12,8 @@ $pulse    = vpdl_pdm_pulse_urls();
 $img_base = get_stylesheet_directory_uri() . '/assets/img/';
 $logo_url = $img_base . 'logo.png';
 
+$top_banner_text = 'Serving Homeowners, Landlords & Developers All Over the UK';
+
 $scopes = array(
 	array( 'title' => 'Ground Floor', 'sub' => 'Rear & Side Extensions' ),
 	array( 'title' => 'Loft / Dormer', 'sub' => 'Roof & Attic Schemes' ),
@@ -20,10 +22,10 @@ $scopes = array(
 );
 
 $steps = array(
-	array( 'STEP 01', 'Measured Survey', 'We visit or review your property to capture accurate floor plans, elevations, and site boundaries.' ),
-	array( 'STEP 02', 'Proposed Design', 'Planning-ready layouts, elevations, and 3D visuals aligned with local council guidelines.' ),
-	array( 'STEP 03', 'Planning Permission', 'Full LPA submission handling, officer liaison, and statutory response management.' ),
-	array( 'STEP 04', 'Pulse Handover', 'Track approvals, read your estimates, and download approved PDF packs inside Pulse.' ),
+	array( 'STEP 01', 'Measured Survey', 'We visit your property or review existing plans to capture accurate measurements, elevations, and site boundaries.' ),
+	array( 'STEP 02', 'Concept Design', 'We prepare clear floor plans, elevations, and 3D views tailored to your brief and local council guidelines.' ),
+	array( 'STEP 03', 'Planning Permission', 'We submit your application to the council, liaise with the planning officer, and handle follow-up questions.' ),
+	array( 'STEP 04', 'Project Handover', 'Log in to your Pulse account anytime to view your estimate, check progress, and download your approved PDF drawings.' ),
 );
 
 $recent_approvals = array(
@@ -33,6 +35,7 @@ $recent_approvals = array(
 );
 
 $default_estimate_url = add_query_arg( 'scope', rawurlencode( $scopes[0]['title'] ), $pulse['estimate'] );
+$whatsapp_expert_url  = add_query_arg( 'text', rawurlencode( 'Hi VPDL, I would like to speak to an expert about my planning and design project.' ), $brand['whatsapp'] );
 ?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
@@ -46,9 +49,9 @@ $default_estimate_url = add_query_arg( 'scope', rawurlencode( $scopes[0]['title'
 
 	<div class="pdm-topbar">
 		<div class="pdm-wrap pdm-topbar-inner">
-			<span><?php echo esc_html( $brand['host'] ); ?> · <?php echo esc_html( $brand['vat_note'] ); ?></span>
+			<span><?php echo esc_html( $top_banner_text ); ?></span>
 			<span>
-				<a href="<?php echo esc_url( $brand['whatsapp'] ); ?>" target="_blank" rel="noopener noreferrer">WhatsApp: <?php echo esc_html( $brand['phone'] ); ?></a>
+				<a href="<?php echo esc_url( $whatsapp_expert_url ); ?>" target="_blank" rel="noopener noreferrer">WhatsApp: <?php echo esc_html( $brand['phone'] ); ?></a>
 				·
 				<a href="mailto:<?php echo esc_attr( $brand['email'] ); ?>"><?php echo esc_html( $brand['email'] ); ?></a>
 			</span>
@@ -61,14 +64,14 @@ $default_estimate_url = add_query_arg( 'scope', rawurlencode( $scopes[0]['title'
 				<?php if ( has_custom_logo() ) : ?>
 					<?php the_custom_logo(); ?>
 				<?php else : ?>
-					<img src="<?php echo esc_url( $logo_url ); ?>" alt="VPDL Logo">
+					<img src="<?php echo esc_url( $logo_url ); ?>" alt="VPDL Planning Design Logo">
 				<?php endif; ?>
 				<span class="pdm-brand-tag"><?php echo esc_html( $brand['code'] ); ?></span>
 			</a>
 			<div class="pdm-actions">
-				<a class="pdm-btn pdm-btn-ghost" href="<?php echo esc_url( $pulse['expert'] ); ?>">Speak to Expert</a>
+				<a class="pdm-btn pdm-btn-ghost" href="<?php echo esc_url( $whatsapp_expert_url ); ?>" target="_blank" rel="noopener noreferrer">Speak to an Expert</a>
 				<a class="pdm-btn pdm-btn-ghost" href="<?php echo esc_url( $pulse['contact'] ); ?>">Contact Us</a>
-				<a class="pdm-btn pdm-btn-primary" id="pdmHeaderEstimateBtn" href="<?php echo esc_url( $default_estimate_url ); ?>">Estimate in 60s</a>
+				<a class="pdm-btn pdm-btn-primary" id="pdmHeaderEstimateBtn" href="<?php echo esc_url( $default_estimate_url ); ?>">Create Your Budget Estimate</a>
 			</div>
 		</div>
 	</header>
@@ -78,25 +81,25 @@ $default_estimate_url = add_query_arg( 'scope', rawurlencode( $scopes[0]['title'
 		<section class="pdm-hero">
 			<div class="pdm-wrap pdm-hero-grid">
 				<div>
-					<span class="pdm-kicker">Planning Design &amp; Approvals · <?php echo esc_html( $brand['vat_note'] ); ?></span>
-					<h1>Architectural <span>design &amp; planning</span> built for approval.</h1>
-					<p class="pdm-lead">We handle everything from measured site surveys and architectural planning drawings to securing statutory LPA approval — all synced with your Pulse customer dashboard.</p>
+					<span class="pdm-kicker">Planning Design &amp; Approvals · All Over the UK</span>
+					<h1>Architectural <span>design &amp; planning</span> made simple.</h1>
+					<p class="pdm-lead">From your first measured site survey and concept drawings to council planning approval, we handle every step and keep all your files and estimates ready in one place.</p>
 					<div class="pdm-actions">
-						<a class="pdm-btn pdm-btn-primary" href="<?php echo esc_url( $pulse['expert'] ); ?>">Speak to Expert</a>
-						<a class="pdm-btn pdm-btn-dark" id="pdmHeroEstimateBtn" href="<?php echo esc_url( $default_estimate_url ); ?>">Estimate in 60s</a>
-						<a class="pdm-btn pdm-btn-ghost" href="<?php echo esc_url( $pulse['dashboard'] ); ?>">Go to Dashboard</a>
+						<a class="pdm-btn pdm-btn-primary" href="<?php echo esc_url( $whatsapp_expert_url ); ?>" target="_blank" rel="noopener noreferrer">Speak to an Expert</a>
+						<a class="pdm-btn pdm-btn-dark" id="pdmHeroEstimateBtn" href="<?php echo esc_url( $default_estimate_url ); ?>">Create Your Budget Estimate</a>
+						<a class="pdm-btn pdm-btn-ghost" href="<?php echo esc_url( $pulse['dashboard'] ); ?>">Create Your Project Concept Designs</a>
 					</div>
 					<div class="pdm-trust-strip">
 						<span><i>✓</i> Registered in England</span>
-						<span><i>✓</i> No VAT Charged</span>
-						<span><i>✓</i> Direct Pulse Access</span>
+						<span><i>✓</i> All Over the UK</span>
+						<span><i>✓</i> Live Pulse Updates</span>
 					</div>
 				</div>
 				<div class="pdm-hero-media">
-					<img src="<?php echo esc_url( $img_base . '22.jpg' ); ?>" alt="VPDL Planning Design & Architectural Extension">
+					<img src="<?php echo esc_url( $img_base . '22.jpg' ); ?>" alt="VPDL UK Architectural Planning Design and Home Extension">
 					<div class="pdm-hero-float">
 						<div>
-							<small>PDM Statutory Workflow</small>
+							<small>PDM Project Workflow</small>
 							<strong>Survey · Design · Approval</strong>
 						</div>
 						<span>Pulse Ready ↗</span>
@@ -109,8 +112,8 @@ $default_estimate_url = add_query_arg( 'scope', rawurlencode( $scopes[0]['title'
 		<section class="pdm-section">
 			<div class="pdm-wrap">
 				<div class="pdm-scope-band">
-					<h2>Looking to improve your property?</h2>
-					<p>Select your project type below to launch your 60-second estimate inside Pulse.</p>
+					<h2>Planning a change to your property?</h2>
+					<p>Choose your project type below to create your budget estimate right away.</p>
 					<div class="pdm-scope-grid" role="group" aria-label="Select project scope">
 						<?php foreach ( $scopes as $idx => $scope ) : ?>
 							<button
@@ -129,8 +132,8 @@ $default_estimate_url = add_query_arg( 'scope', rawurlencode( $scopes[0]['title'
 				</div>
 
 				<div class="pdm-section-head">
-					<h2>The Process Involved</h2>
-					<p>Four structured stages from measured survey to planning submission and Pulse estimate download.</p>
+					<h2>How We Work</h2>
+					<p>Four clear steps from your initial survey to council approval and final drawings.</p>
 				</div>
 
 				<div class="pdm-process-grid">
@@ -145,7 +148,7 @@ $default_estimate_url = add_query_arg( 'scope', rawurlencode( $scopes[0]['title'
 
 				<div class="pdm-section-head">
 					<h2>Examples of Our Work</h2>
-					<p>Switch between architectural drawing packs and live Pulse customer case studies.</p>
+					<p>Explore our architectural drawing packs and recent client projects.</p>
 				</div>
 
 				<div class="pdm-tabs-nav" role="tablist">
@@ -154,57 +157,57 @@ $default_estimate_url = add_query_arg( 'scope', rawurlencode( $scopes[0]['title'
 				</div>
 
 				<div class="pdm-work-grid pdm-work-panel is-active" id="pdmPanel-drawings">
-					<a class="pdm-work-card" href="<?php echo esc_url( $pulse['estimate'] ); ?>">
-						<img src="<?php echo esc_url( $img_base . '2.jpg' ); ?>" alt="Planning Drawings & Proposed Design Pack">
+					<a class="pdm-work-card" href="<?php echo esc_url( $default_estimate_url ); ?>">
+						<img src="<?php echo esc_url( $img_base . '2.jpg' ); ?>" alt="UK Planning Drawings and Proposed Design Pack">
 						<div class="pdm-work-body">
 							<small>PDM Drawing Pack</small>
 							<h4>Proposed Plans &amp; Elevations</h4>
-							<p>Open a 60-second estimate via Pulse login to scope your extension or conversion pack.</p>
+							<p>Create your budget estimate to see what is included in your extension or conversion drawing pack.</p>
 						</div>
 					</a>
 					<a class="pdm-work-card" href="<?php echo esc_url( $pulse['dashboard'] ); ?>">
-						<img src="<?php echo esc_url( $img_base . '11.jpg' ); ?>" alt="Pulse Customer Estimates & Scheme View">
+						<img src="<?php echo esc_url( $img_base . '11.jpg' ); ?>" alt="Pulse Customer Estimates and Concept Design View">
 						<div class="pdm-work-body">
-							<small>Pulse Customer Access</small>
-							<h4>Read &amp; Download Estimates</h4>
-							<p>Sign in to your customer dashboard to review quotes, planning notes, and PDF downloads.</p>
+							<small>Project Concept Designs</small>
+							<h4>View Quotes &amp; Concept Drawings</h4>
+							<p>Open your Pulse account to review your project concept designs, quotes, and PDF downloads.</p>
 						</div>
 					</a>
 				</div>
 
 				<div class="pdm-work-grid pdm-work-panel" id="pdmPanel-studies">
-					<a class="pdm-work-card" href="<?php echo esc_url( $pulse['expert'] ); ?>">
-						<img src="<?php echo esc_url( $img_base . '5.jpg' ); ?>" alt="Rear Extension Case Study">
+					<a class="pdm-work-card" href="<?php echo esc_url( $whatsapp_expert_url ); ?>" target="_blank" rel="noopener noreferrer">
+						<img src="<?php echo esc_url( $img_base . '5.jpg' ); ?>" alt="Rear and Wrap-Around Residential Extension Case Study">
 						<div class="pdm-work-body">
 							<small>Residential Extension</small>
 							<h4>Full Rear &amp; Wrap-Around Scheme</h4>
-							<p>Speak to an expert via Pulse to discuss feasibility and statutory routes for your site.</p>
+							<p>Message our team on WhatsApp to talk through what is possible for your property.</p>
 						</div>
 					</a>
 					<a class="pdm-work-card" href="<?php echo esc_url( $pulse['contact'] ); ?>">
-						<img src="<?php echo esc_url( $img_base . '1.jpg' ); ?>" alt="Class MA Conversion Project">
+						<img src="<?php echo esc_url( $img_base . '1.jpg' ); ?>" alt="Class MA Commercial to Residential Conversion Project">
 						<div class="pdm-work-body">
 							<small>Commercial to Residential</small>
 							<h4>Class MA Prior Approval Pack</h4>
-							<p>Connect through Contact Us to start a Pulse brief with our planning specialists.</p>
+							<p>Send us your site details so our planning specialists can outline your next steps.</p>
 						</div>
 					</a>
 				</div>
 			</div>
 		</section>
 
-		<!-- Section 3: Recent Approvals & Go to Dashboard -->
+		<!-- Section 3: Recent Approvals & Action Band -->
 		<section class="pdm-approvals-section">
 			<div class="pdm-wrap">
 				<div class="pdm-section-head">
 					<h2>In the last 30 days, we cleared 70+ submissions</h2>
-					<p>Representative planning and design milestones delivered across our UK operating hubs.</p>
+					<p>A snapshot of recent planning and design approvals across our UK regions.</p>
 				</div>
 
 				<div class="pdm-approvals-grid">
 					<?php foreach ( $recent_approvals as $item ) : ?>
 						<article class="pdm-approval-card">
-							<img src="<?php echo esc_url( $img_base . $item['img'] ); ?>" alt="<?php echo esc_attr( $item['type'] ); ?>">
+							<img src="<?php echo esc_url( $img_base . $item['img'] ); ?>" alt="<?php echo esc_attr( $item['type'] . ' in ' . $item['loc'] ); ?>">
 							<div class="pdm-approval-body">
 								<small><?php echo esc_html( $item['date'] ); ?></small>
 								<h4><?php echo esc_html( $item['type'] ); ?></h4>
@@ -216,13 +219,13 @@ $default_estimate_url = add_query_arg( 'scope', rawurlencode( $scopes[0]['title'
 
 				<div class="pdm-cta-band">
 					<div>
-						<span class="pdm-kicker pdm-kicker-light">Pulse Customer Portal</span>
-						<h2>Ready to read &amp; download your estimate?</h2>
-						<p>Access your Pulse customer dashboard directly, or reach <?php echo esc_html( $brand['email'] ); ?> / WhatsApp <?php echo esc_html( $brand['phone'] ); ?>.</p>
+						<span class="pdm-kicker pdm-kicker-light">Start Your Project</span>
+						<h2>Ready to plan your next space?</h2>
+						<p>Get started online below, or reach our team at <?php echo esc_html( $brand['email'] ); ?> and WhatsApp <?php echo esc_html( $brand['phone'] ); ?>.</p>
 					</div>
 					<div class="pdm-actions">
-						<a class="pdm-btn pdm-btn-primary" href="<?php echo esc_url( $pulse['dashboard'] ); ?>">Go to Dashboard ↗</a>
-						<a class="pdm-btn pdm-btn-ghost" href="<?php echo esc_url( $brand['whatsapp'] ); ?>" target="_blank" rel="noopener noreferrer">WhatsApp Desk</a>
+						<a class="pdm-btn pdm-btn-primary" href="<?php echo esc_url( $pulse['dashboard'] ); ?>">Create Your Project Concept Designs ↗</a>
+						<a class="pdm-btn pdm-btn-ghost" href="<?php echo esc_url( $whatsapp_expert_url ); ?>" target="_blank" rel="noopener noreferrer">WhatsApp Desk</a>
 					</div>
 				</div>
 			</div>
@@ -231,11 +234,11 @@ $default_estimate_url = add_query_arg( 'scope', rawurlencode( $scopes[0]['title'
 
 	<footer class="pdm-footer">
 		<div class="pdm-wrap pdm-topbar-inner">
-			<span>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> VPDL · <?php echo esc_html( $brand['host'] ); ?> · Registered in England · <?php echo esc_html( $brand['vat_note'] ); ?></span>
+			<span>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> VPDL · <?php echo esc_html( $brand['host'] ); ?> · Registered in England · All Over the UK</span>
 			<span class="pdm-footer-links">
-				<a href="<?php echo esc_url( $brand['main_site'] ); ?>">Main Site</a>
+				<a href="<?php echo esc_url( $default_estimate_url ); ?>">Create Your Budget Estimate</a>
 				·
-				<a href="<?php echo esc_url( $pulse['dashboard'] ); ?>">Go to Dashboard</a>
+				<a href="<?php echo esc_url( $pulse['dashboard'] ); ?>">Create Your Project Concept Designs</a>
 				·
 				<a href="mailto:<?php echo esc_attr( $brand['email'] ); ?>"><?php echo esc_html( $brand['email'] ); ?></a>
 			</span>
